@@ -1,0 +1,21 @@
+package com.example.tripease.controllers;
+
+import com.example.tripease.dto.request.CabRequest;
+import com.example.tripease.dto.response.CabResponse;
+import com.example.tripease.respository.CabRepository;
+import com.example.tripease.services.CabService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/cab")
+public class CabController {
+
+    @Autowired
+    CabService cabService;
+
+    @PostMapping("/register/driver/{driverId}")
+    public CabResponse registerCab(@RequestBody CabRequest cabRequest,@PathVariable("driverId") int driverId){
+        return cabService.registerCab(cabRequest,driverId);
+    }
+}
